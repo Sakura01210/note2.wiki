@@ -67,6 +67,8 @@
 
 ## 使用WinSCP把PEM檔案(Key)給到Linux機器，並改權限
 
-```chmod 400 testkey.pem # 擁有者只有讀的權利
+```html
+chmod 400 testkey.pem # 擁有者只有讀的權利
 ssh -i testkey.pem ec2-user@3.236.187.57  # ssh Linux連線
-exit # 退出```
+exit # 退出
+```
