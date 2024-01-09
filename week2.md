@@ -72,3 +72,15 @@ chmod 400 testkey.pem # 擁有者只有讀的權利
 ssh -i testkey.pem ec2-user@3.236.187.57  # ssh Linux連線
 exit # 退出
 ```
+```html
+echo "test" >> test.txt
+scp -i testkey.pem test.txt ec2-user@3.236.187.57:/tmp  # 拷貝檔案到雲端上
+```
+## 連線到EC2，看看有沒有把檔案丟進去
+
+```html
+ssh -i testkey.pem ec2-user@3.236.187.57
+cat /tmp/test.txt  # 查看裡面的檔案
+```
+
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/SSHLogin.png)
