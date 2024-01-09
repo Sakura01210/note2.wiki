@@ -1,32 +1,80 @@
 # RDS
 
-### 左邊要全部歸0(會扣錢)
+RDS (relational database server)，這個就是屬於其中一個 server less service，提供 mySQL、mariadb、aurora
 
-![image](https://private-user-images.githubusercontent.com/79733353/282754783-7697edee-4128-4ea7-8caf-42aca7eb32b8.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NTQ3ODMtNzY5N2VkZWUtNDEyOC00ZWE3LThjYWYtNDJhY2E3ZWIzMmI4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTcwOWVkNjgxMDFiM2NlNGMzMTFhM2MwOTI1OGIwMDI3OWNlMTM3NDA2ZDhjZWQ0YzJmYTdiMzAwM2U4YTFiMzAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.p003goWfUxnkh02PX9rCy5iQtWdzhzROM_dvkKXVzbU)
+架資料庫要處理的東西很多，為了使用資料庫，讓他不出現 Bug，需要人力手動更新、維護。所以 AWS 提出 Server less service，不需要架設伺服器，直接使用就好
 
-![image](https://private-user-images.githubusercontent.com/79733353/282756459-00e44ede-e546-4632-a38c-a711b7f21765.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NTY0NTktMDBlNDRlZGUtZTU0Ni00NjMyLWEzOGMtYTcxMWI3ZjIxNzY1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTkwYjFmNGQzMGExYTFhZDczZThhMWYzMDQyN2E4ZjJiZjA1OTAwMTU5NDkxZDQ5OGI0ODg0MDU3Yzg0ZGQ4ZTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.LLGCor4yIB_bztA9tbYpWBU628PIK91KtBI-KV9v_hA)
+當關閉 RDS 的時候，Resource 左手邊的數值需要全部為 0，不然會被收錢
 
-![image](https://private-user-images.githubusercontent.com/79733353/282756520-a1aca7a1-24e0-482c-b9c7-0c8df68f92fc.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NTY1MjAtYTFhY2E3YTEtMjRlMC00ODJjLWI5YzctMGM4ZGY2OGY5MmZjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTI5YzA4OWQ4Mjg4NTdjZDQ5YjEzZjRkYTEwMDY4NzhmYTFkYmJkZGExYWRlYjZiMTUxNjEwN2ZlMDE3NTQ3NDUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.l64lL5RAhB4s-OdG7cwxavRfBUfJBYeoDMVjLLyXxXU)
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/RDS01.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/RDS01.png)
 
-![image](https://private-user-images.githubusercontent.com/79733353/282758108-2bbd4ade-7cf9-4610-9331-492f2a4125fe.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NTgxMDgtMmJiZDRhZGUtN2NmOS00NjEwLTkzMzEtNDkyZjJhNDEyNWZlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTI2M2FkMmQ1ZGRiMzBlNWRlYmY2Y2U2YjlhMzJiYWQ4OTFlMmQ2MWJiNmEyZDdhN2JjYmU5OGNhNDg3OTllZDkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.1Z28dsjYgTN9j-6GZf1usNgB1achPoQXj6IOw-6LQog)
+我們使用的都是免費的，使用付費的可以有很多備分，能不用在同一台機器讀取，效能高
 
-- 開啟EC2的虛擬機(www1)
+> Create DB
 
-![image](https://private-user-images.githubusercontent.com/79733353/282759287-a6f1aa39-c957-4a70-ab84-67a2967c61cb.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NTkyODctYTZmMWFhMzktYzk1Ny00YTcwLWFiODQtNjdhMjk2N2M2MWNiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWY5ZTI3NmU5MTIwZDllMmVkNjA0ODQ5Mzg0M2NjNjcwOTE5YjllZGY4MzU3MDhlNDMwN2ZjZTE4M2ViZTBlZTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.D2TCBLMhNZ03r0ObNLJoh28UdVIP561M7J2J42b6-c0)
+選擇 Create DataBase
 
-![image](https://private-user-images.githubusercontent.com/79733353/282760222-7722a459-be0f-44ec-acae-a689e986faf0.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NjAyMjItNzcyMmE0NTktYmUwZi00NGVjLWFjYWUtYTY4OWU5ODZmYWYwLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNjZWQ5ZmUyMDZmM2JhMThlNjdkMjYxM2JjZDk2OGMxMTY5MjFkYTNmZTVmOWY2MjNiOTYwNzdjNWIyNmQ1ZGQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.dmI1o1XGKle4_tWK7gdlXT5W3lrh7jAMOSrU3JFdgC0)
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/RDS02.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/RDS02.png)
 
-![image](https://private-user-images.githubusercontent.com/79733353/282760253-25a552aa-5266-4e1a-8554-b9a438b401af.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NjAyNTMtMjVhNTUyYWEtNTI2Ni00ZTFhLTg1NTQtYjlhNDM4YjQwMWFmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWE3MWQxOGQzNDI1ZjY1M2M1YWY2OGE2NGY1YTk3YTgwZTQ3MjQ0ZTlhZjc2ZTkwYzhhOGNmYTIyOTE2NzY4OWImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.aplVkVsqHlbfe9FB6v9oaeSQqEo6GAhNJv6L7jr0_Ng)
+客製化的效能比其他的都好，但就是需要花錢，這邊我們使用 MariaDB
 
-### 參考第六周設定資料庫[參考點](https://github.com/stayjay/Cloud-communication-integration-practice/wiki/第6周-10-17#連線到testvpc-db虛擬機)
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/RDS03.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/RDS03.png)
 
-- vim index.php 記得更改
+引擎使用預設值，Templates 選擇 Free tier，真的要使用就要選擇前面兩個內容
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/RDS05.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/RDS05.png)
+
+資料庫名稱叫做 testDB，帳號是 user 密碼 centosuser
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/RDS04.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/RDS04.png)
+
+> setting VPC
+
+其他設定都預設除了 Connectivity 裡面的 VPC 設定為 testVPC， SG 選擇有 mysql 和 ssh 的，AZ 選擇 1b (private)
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/RDS06.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/RDS06.png)
+
+> login DB with EC2
+
+可以使用之前的 public01 虛擬機來連線到 資料庫 (連線名稱在 Connectivity & security 裡面的 Endpoint & port)
+
+```
+mysql -u user -p -h testdb.cgg8s8sqawt4.us-east-1.rds.amazonaws.com 
+```
+
+
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/RDS07.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/RDS07.png)
+
+[MYSQL 語法](https://github.com/stereomp3/note/blob/main/linux/111semester01/13-.md#mysql)
+
+新增 table 讓網頁讀取，做的和之前差不多，但不用自己設定和維護
+
+```
+create database testdb;   
+use testdb;  
+create table addrbook(name varchar(50) not null, phone char(10));
+insert into addrbook(name, phone) values ("tom", "0912123456");
+insert into addrbook(name, phone) values ("mary", "0912123567");
+```
+
+
+
+> create website to connect DB
+
+網頁 PHP
+
+```
+vim RDS.php
+```
+
+
 
 ```
 <?php
-$servername="testdb.cs11q8tk4dxf.us-east-1.rds.amazonaws.com";
+$servername="testdb.cgg8s8sqawt4.us-east-1.rds.amazonaws.com";
 $username="user";    
-$password="12345678";
+$password="centosuser";
 $dbname="testdb";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
@@ -49,76 +97,148 @@ if($result->num_rows>0){
     echo "0 record";
 }
 ?>
-
-:wq
 ```
 
 
 
-### 結果
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/RDS08.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/RDS08.png)
 
-![image](https://private-user-images.githubusercontent.com/79733353/282764725-f65b6613-6e9c-49d4-a9a2-bba2da6b2c2b.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NjQ3MjUtZjY1YjY2MTMtNmU5Yy00OWQ0LWE5YTItYmJhMmRhNmIyYzJiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTZkYWU5Njg4Zjk2YmQzNjY0ZTQ1YjJhNTJjY2RmN2I0OWM2NzgzYjQ0NmE2ODBlNDdlMjFlYWFlYzk0OGNjODgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.Je8NE_19Ihyro5MvMlvzbt7KUiTIaWfxVgsXh8goxn4)
+刪除資料庫
 
-# 刪除RDS
+把打勾的地方全部拿掉
 
-![image](https://private-user-images.githubusercontent.com/79733353/282768306-c30e6a94-1a31-48c6-bbb1-7e564d1b35da.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NjgzMDYtYzMwZTZhOTQtMWEzMS00OGM2LWJiYjEtN2U1NjRkMWIzNWRhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTQxNDQwZWI5YjM4ZWRkZmE2MTMwMzAyYTQ2OWU1NWMzNGM2ODQzY2RkMmFmNWFmNjhmM2ZkZmQ5NGMzM2YwMTMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.C2Ssh2GDNx3H6u2q1gk_Qq2ZrKHf2nxV9DoAT1Zj04g)
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/RDS09.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/RDS09.png)
 
-# Elastic Block Store
+# EBS
 
-![image](https://private-user-images.githubusercontent.com/79733353/282771072-23ba9007-4ab6-4138-b09e-7f8cea125d2f.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NzEwNzItMjNiYTkwMDctNGFiNi00MTM4LWIwOWUtN2Y4Y2VhMTI1ZDJmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPThkNjI5MTQ1NDk0MTE2ODIyNjg3NTE1MTUwYThmNDJmMGQ3YWQxN2UwNGYxN2MyOGFjZTFkMDQ1ZGEzOTBiMjUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.3CRfRY38NOkdTvgq2ubESAMLxmC8HY4V34Nn9M9m5Qw)
+Amazon Elastic Block Store，有點像是 USB
 
-![image](https://private-user-images.githubusercontent.com/79733353/282771493-da4fa67f-8c57-4937-a0fd-c1bae1a0695c.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NzE0OTMtZGE0ZmE2N2YtOGM1Ny00OTM3LWEwZmQtYzFiYWUxYTA2OTVjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWM1MGQ3MTZhZmI4ZThmMTU3M2EzNWQyYTU0OTUxM2FlNWRiN2MzNGQ3Mzk3MGEyNTVjMDlkYjU2YTI5NDZmYTAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.lyyMjyaRzx1YaUdRCoOaUGBkcpuyIvVzfGK3iMaOAqw)
+EC2 terminate 資料會全部不見，但 EBS 可以將資料保留，即使 terminate 資料也不會遺失，可以把舊的 EBS 掛載到新的 EC2 上，讓資料繼續運行
 
-https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EBS01.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EBS01.png)
+
+> setting volume and AZ
+
+上面的硬體設備選擇預設值，Size 設定 10 GB，EBS 綁定 AZ，只有在那個區塊的 EC2 才能做使用
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EBS02.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EBS02.png)
+
+創建好後，名稱設定為 testEBS
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EBS03.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EBS03.png)
+
+> Attach volume
+
+新建立一個 EC2 或是使用之前的 public01 (AZ 需要在 1a)
+
+選擇 EBS 裡面的 Attach volume
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EBS04.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EBS04.png)
+
+選擇正在運行的 public01 後直接 Attach volume
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EBS05.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EBS05.png)
+
+> use EC2 to View disk distribution
+
+連線到 EC2 (public01)
 
 ```
+sudo su
+lsblk # 查看磁碟分布
+file -s /dev/xvdf  # 顯示裝置類型 data 是儲存資料用的
+```
+
+
+
+成功會看到 xvdf 10 G 的 disk
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EBS06.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EBS06.png)
+
+```
+sudo mkfs -t xfs /dev/xvdf # 格式化磁碟
+sudo yum install xfsprogs
+sudo mkdir /data
+sudo mount /dev/xvdf /data # 將 disk 掛載到 data 資料夾
 lsblk
+cd /data
+touch {1..10}.txt # 產生 10 個檔案
+```
 
 
-mkfs -t xfs /dev/xvdf
 
-mkdir /data
+把虛擬機砍掉或是開另一台虛擬機讀取這個 EBS，就會發現資料還在
 
-mount /dev/xvdf /data
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EBS07.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EBS07.png)
 
-lsblk
+把 ESB 取消掛載
 
-touch {1..10}.txt
-
-umount /data
-
+```
+cd ..
+umount ./data
 lsblk
 ```
 
 
 
-- 斷掉跟www1的連結
+並到 ESB 那邊 Force detach Volumes
 
-![image](https://private-user-images.githubusercontent.com/79733353/282775251-8759ce5c-2f15-49db-8768-ed7f78a55a44.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NzUyNTEtODc1OWNlNWMtMmYxNS00OWRiLTg3NjgtZWQ3Zjc4YTU1YTQ0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWU2YTdkNDYwNDE4MzdiZWJmYzZlOWVkMmY1ODQ1YmViMjhlMzIwMTM2NmM0Mzk0ODBjZTlkZjJhNTBmOTg2ZTQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.muq8ZzwaQlrGtuBh7eLk99zSs8rUZEx6O-vsKGj2jMY)
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EBS08.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EBS08.png)
 
-- 在創一台EC2(要有ssh)
-- 跟Elastic Block Store(Attach volume)(選新的EC2)
+建立一台EC2機器
+
+使用 instance>Launch Instance 建立一台 EC2 虛擬機，取名為 testESB；軟體映像檔(AMI)選擇Amazon Linux；硬體(Instance type)選擇t2.micro；雲端連線(key pair)新建立一個 testkey，編輯網路設定(Network setting)，VPC選擇testvpc，Subnet選擇testvpc-public(1a)，選擇有HTTP和SSH的security group，然後創建機器
+
+不用再次格式化，資料會不見
 
 ```
 sudo passwd root
-
 su
-
-lsblk
-
-mkdir /data
-
-mount /dev/xvdf /data
-
-cd /data
-
-ls
+sudo mkdir ./data
+sudo mount /dev/xvdf ./data # 將 disk 掛載到 data 資料夾
+ls ./data # 看到之前的資料
 ```
 
 
 
-### 結果
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EBS09.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EBS09.png)
 
-![image](https://private-user-images.githubusercontent.com/79733353/282776384-0823c23d-6e52-4211-a6e7-dbdc18367a6c.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDQ4MDE0MjksIm5iZiI6MTcwNDgwMTEyOSwicGF0aCI6Ii83OTczMzM1My8yODI3NzYzODQtMDgyM2MyM2QtNmU1Mi00MjExLWE2ZTctZGJkYzE4MzY3YTZjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTA5VDExNTIwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNjYzc3NjI2NGZmYzM5OTA3YWQ3YmFkZDNjMWFmZmY3MDM4YjQ4NWE2MmVjZmQ4ODFlOTgxNWZhZDQ4YjQ5MWEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.35jdL6Q8ivGG3gIzEcte783gZPMnLbXrd89KzVTomD8)
+> detach volume
 
-## 刪除新的EC2跟Elastic Block Store(delete volume)
+```
+umount ./data
+```
+
+
+
+處理好後，就 detach volumes，然後再把 volumes(testEBS) 刪掉
+
+Spot Requests，用比較少的錢(多人競標)，標到 EC2，但跟 EC2 不一樣的是，這個不一定能夠標成功
+
+Dedicated Hosts，很貴的服務，在專屬的機器上跑虛擬機
+
+Saving Plans，規劃未來要如何使用虛擬機，先大量採購，已獲得便宜的價格
+
+# EIP
+
+Amazon Elastic IP
+
+EC2 每次開跟關得到的 IP 會不一樣，EIP 可以固定 IP位置，attach 到 EC2 上，讓對外的 public IP 都一樣，需要商業使用就需要 EIP，這個 IP 可以遷移，對維護上很方便
+
+EIP直接創建，就可以看到 IP 直接固定在 EIP 上
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EIP01.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EIP01.png)
+
+> Associate Elastic IP address
+
+associate 到目標機器上
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EIP02.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EIP02.png)
+
+[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EIP03.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EIP03.png)
+
+可以看到 public IP 改成 EIP 了[![img](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/EIP04.png)](https://github.com/stereomp3/note/blob/main/linux/112semester01/picture/EIP04.png)
+
+把 EIP 轉移到另外一台 server 上，先 Disassociate，再 associate 到目標機器上
+
+最後記得要把 EIP 先 Disassociate，然後再 release EIP
