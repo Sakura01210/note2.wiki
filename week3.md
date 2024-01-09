@@ -95,4 +95,5 @@ sudo mv coso.htm /var/www/html
 sudo mv coso.files/ /var/www/html
 ```
 在google網頁上輸入 [http://34.205.166.254/coso.htm](http://34.205.166.254/coso.htm)
-et2虛擬機關掉ip會關掉再次打開才會出現
+
+## et2虛擬機關掉ip會關掉再次打開才會出現
