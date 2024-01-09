@@ -44,4 +44,37 @@ route -n  # 查看路由表，也可以使用 ip route show
 ping 8.8.8.8  # 無法連線
 ```
 
-`0.0.0.0 `是內定路由，Gateway `192.168.1.1 `連線到內網，所以 ping 不出去，無法連上網路
+`0.0.0.0 `是內定路由，Gateway `192.168.1.1`連線到內網，所以 ping 不出去，無法連上網路
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/Route-n.png)
+# NAT_GateWay
+## 創建 NAT GateWay
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/NATGateWay01.png)
+
+這個功能會花一點點錢
+
+名稱為 natgw-testvpc，Subnet選擇testvpc-public，Conectivity type選擇Public
+
+按下Allowcate Elastic IP(主要花錢的地方)，之後就可以創建NAT GateWay
+
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/NATGateWay02.png)
+# RT
+Nat GateWay創建完後，要讓Private知道，所以要去創立內定路由表
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/NATGateWay03.png)
+名稱為 rt-testvpc-private，VPC選擇testvpc，之後就直接創建
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/NATGateWay04.png)
+編輯剛剛建立的路由表(Edit route)
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/NATGateWay05.png)
+加入內定路由(Destination `0.0.0.0/0`，Target NAT Gateway；選擇剛剛創建的natgw-testvpc)，然後儲存設定
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/NATGateWay06.png)
+接下來要做 Subnet association，讓網路設定套用到 private network。(Explicit subnet associations 代表指派的網路)
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/NATGateWay07.png)
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/NATGateWay08.png)
+現在看private虛擬機，就會發現多了，並可以進行連線
+```html
+route -n
+ping 8.8.8.8  # 可以連線
+```
+![](https://github.com/stereomp3/note/raw/main/linux/112semester01/picture/NATGateWay09.png)
+這樣內網就可以存取外網，但是外面不能連線到private
+# Mariadb
+對 testvpc-private 進行資料庫更新，可以參考下列網站: [Install MariaDB](https://linux.how2shout.com/installing-mariadb-on-amazon-linux-2023/)
