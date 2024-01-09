@@ -1,4 +1,3 @@
-AWS 有線上自學網站，可以在上面學習 AWS 的人工智慧如何使用: https://explore.skillbuilder.aws/learn/home，如果有想要考證照，可以看 bilibili 網站的內容 https://www.bilibili.com/video/BV1hJ411U7vd?p=1&vd_source=f74a220251f63c0d2381f8c51b2cbdee
 
 之前有建立一個帳號 Tom
 
